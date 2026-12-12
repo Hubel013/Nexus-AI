@@ -54,7 +54,7 @@ html,body{height:100%;margin:0}
 body{background:radial-gradient(ellipse at top,var(--g1) 0,var(--g2) 55%) fixed;color:var(--text);font:var(--fs)/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;overflow:hidden}
 .hidden{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-input,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;width:100%}
+input,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:var(--rb);padding:12px 14px;outline:none;width:100%}
 input:focus,textarea:focus{border-color:var(--accent)}
 
 /* Connexion */
@@ -62,7 +62,7 @@ input:focus,textarea:focus{border-color:var(--accent)}
 #auth h1{font-size:22px;font-weight:700;letter-spacing:.2em;text-align:center;margin:0 0 28px}
 #auth .stack{display:grid;gap:10px}
 /* Arrondi des boutons : réglé dans Réglages (--rb) ; les autres valeurs en découlent, identiques à l'ancien rendu par défaut (12 px) */
-:root{--rb:12px;--rb2:max(0px,calc(var(--rb) - 2px));--rb3:max(0px,calc(var(--rb) - 3px));--rb4:max(0px,calc(var(--rb) - 4px));--rbi:min(50%,calc(var(--rb) * 1.7));--rbp:calc(var(--rb) * 2.5)}
+:root{--rb:12px;--rb2:max(0px,calc(var(--rb) - 2px));--rb3:max(0px,calc(var(--rb) - 3px));--rb4:max(0px,calc(var(--rb) - 4px));--rbi:min(50%,calc(var(--rb) * 1.7));--rbp:calc(var(--rb) * 2.5);--rbm:calc(var(--rb) * 1.1667);--rbc:calc(var(--rb) * 1.3333);--rbb:calc(var(--rb) * 1.5);--rbl:calc(var(--rb) * 1.8333)}
 .btn{background:var(--accent);color:var(--accent-t);border-radius:var(--rb);padding:12px 16px;font-weight:600}
 .btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}
 .btn:disabled{opacity:.45;cursor:default}
@@ -78,7 +78,7 @@ input:focus,textarea:focus{border-color:var(--accent)}
 #newc{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:var(--rb2);font-weight:600;color:var(--accent)}
 #newc:hover,.ci:hover,.ci.on{background:var(--hover)}
 #list{flex:1;overflow:auto;padding:4px 8px}
-#q{margin-top:8px;padding:9px 12px;font-size:14px;border-radius:10px}
+#q{margin-top:8px;padding:9px 12px;font-size:14px;border-radius:var(--rb2)}
 .none{color:var(--muted);font-size:13px;padding:10px 8px}
 .ci mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:3px}
 .lab{font-size:12px;color:var(--muted);padding:10px 8px 4px}
@@ -104,17 +104,17 @@ input:focus,textarea:focus{border-color:var(--accent)}
 #hello h2{font-size:clamp(26px,6vw,36px);line-height:1.15;font-weight:700;margin:0 0 8px;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #hello p{color:var(--muted);margin:0}
 .m .t{white-space:pre-wrap;overflow-wrap:anywhere}
-.m.u{align-self:flex-end;max-width:85%;background:var(--ubg);border-radius:18px;padding:10px 16px}
+.m.u{align-self:flex-end;max-width:85%;background:var(--ubg);border-radius:var(--rbb);padding:10px 16px}
 .m.a{align-self:stretch}
 .m.a .act{margin-top:6px;font-size:13px;color:var(--muted)}
 .m.a .act button{color:var(--muted);padding:2px 0}
 .m.a .act button:hover{text-decoration:underline}
 .m code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--ubg);padding:1px 5px;border-radius:5px}
-.m pre{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:8px 0;white-space:pre}
+.m pre{background:var(--pre);border:1px solid var(--line);border-radius:var(--rb2);padding:12px;overflow:auto;margin:8px 0;white-space:pre}
 .m pre code{background:none;padding:0}
 .m.err .t{color:var(--err)}
 #compwrap{padding:0 14px calc(14px + env(safe-area-inset-bottom))}
-#comp{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 8px 8px 16px;display:flex;align-items:flex-end;gap:8px;box-shadow:0 10px 40px #0004}
+#comp{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--rbl);padding:8px 8px 8px 16px;display:flex;align-items:flex-end;gap:8px;box-shadow:0 10px 40px #0004}
 #comp:focus-within{border-color:var(--accent)}
 #m{border:0;background:none;resize:none;max-height:180px;padding:9px 0;border-radius:0}
 #send{width:38px;height:38px;border-radius:var(--rbi);background:var(--accent);color:var(--accent-t);font-size:18px;font-weight:700;flex-shrink:0}
@@ -126,7 +126,7 @@ input:focus,textarea:focus{border-color:var(--accent)}
 .src>button{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 8px;border:1px solid var(--line);border-radius:var(--rbp);background:var(--card);color:var(--muted);font-size:13px}
 .src>button:hover{background:var(--hover);color:var(--text)}
 .src .fv{display:inline-flex}.src .fv img{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--card);margin-left:-6px;object-fit:cover}.src .fv img:first-child{margin-left:0}
-.src .lst{display:none;margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.src .lst{display:none;margin-top:8px;border:1px solid var(--line);border-radius:var(--rbm);background:var(--card);overflow:hidden}
 .src.open .lst{display:block}
 .src .lst a{display:flex;align-items:center;gap:10px;padding:10px 12px;color:var(--text);text-decoration:none;border-top:1px solid var(--line)}
 .src .lst a:first-child{border-top:0}.src .lst a:hover{background:var(--hover)}
@@ -141,13 +141,13 @@ input:focus,textarea:focus{border-color:var(--accent)}
 #eggfx{position:fixed;inset:0;z-index:95;pointer-events:none}
 #fete{position:fixed;right:16px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:60;font-size:38px;line-height:1;animation:fbob 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 10px #0006)}
 @keyframes fbob{50%{transform:translateY(-10px) rotate(8deg)}}
-#fetemsg{position:fixed;left:50%;top:calc(24px + env(safe-area-inset-top));transform:translateX(-50%);z-index:96;width:min(420px,92%);background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px #0008;font-size:15px;text-align:center;line-height:1.45}
+#fetemsg{position:fixed;left:50%;top:calc(24px + env(safe-area-inset-top));transform:translateX(-50%);z-index:96;width:min(420px,92%);background:var(--card);border:1px solid var(--accent);border-radius:var(--rbc);padding:14px 16px;box-shadow:0 12px 40px #0008;font-size:15px;text-align:center;line-height:1.45}
 .m .stopped{color:var(--muted);font-size:13px;font-style:italic;margin-top:6px}
 #fine{text-align:center;color:var(--muted);font-size:12px;margin:8px 0 0}
 #bar{position:relative}
 #mdl{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:var(--rb2);font-weight:600;font-size:14px;white-space:nowrap}
 #mdl:hover{background:var(--hover)}
-#mmenu{position:absolute;top:48px;left:48px;z-index:5;width:min(300px,86vw);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 40px #0006}
+#mmenu{position:absolute;top:48px;left:48px;z-index:5;width:min(300px,86vw);background:var(--card);border:1px solid var(--line);border-radius:var(--rbm);padding:6px;box-shadow:0 14px 40px #0006}
 #mmenu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:var(--rb2)}
 #mmenu button:hover{background:var(--hover)}
 #mmenu b{display:block}#mmenu small{color:var(--muted)}
@@ -166,7 +166,7 @@ input:focus,textarea:focus{border-color:var(--accent)}
 #plans h2{text-align:center;font-size:26px;margin:0 0 6px}#plans .psub{text-align:center;color:var(--muted);margin:0 0 22px}
 #plans .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:700px){#plans .pgrid{grid-template-columns:1fr}}
-#plans .pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;position:relative}
+#plans .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--rbc);padding:20px;display:flex;flex-direction:column;gap:12px;position:relative}
 #plans .pcard.pro{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 #plans h3{margin:0;font-size:20px}#plans .pprice{font-size:30px;font-weight:700}#plans .pprice small{font-size:14px;font-weight:400;color:var(--muted)}
 #plans ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
@@ -177,15 +177,15 @@ input:focus,textarea:focus{border-color:var(--accent)}
 #plans .pbadge{position:absolute;top:-11px;right:16px;background:var(--accent);color:var(--accent-t);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
 .lk,#plan .lk,#pay .lk{color:var(--link);text-decoration:underline;font:inherit;padding:0;background:none}
 #pay{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at top,var(--g1) 0,var(--g2) 55%),var(--bg);overflow:auto;padding:24px 16px;display:flex}
-#pay .pbox{margin:auto;width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:14px}
+#pay .pbox{margin:auto;width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:var(--rbc);padding:22px;display:grid;gap:14px}
 #pay h2{margin:0;font-size:24px;text-align:center}#pay .psub{margin:0;text-align:center;color:var(--muted)}
 #pay ol{margin:0;padding-left:20px;display:grid;gap:14px}#pay .pnote{margin:0;font-size:13px;color:var(--muted)}
-#pay .pcopy{display:flex;gap:8px;align-items:center;margin-top:6px}#pay .pcopy code{flex:1;min-width:0;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+#pay .pcopy{display:flex;gap:8px;align-items:center;margin-top:6px}#pay .pcopy code{flex:1;min-width:0;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:var(--rb2);padding:10px;font-size:14px}
 #pay .pcopy .btn{padding:10px 12px}#pay .row{display:flex;gap:8px;flex-wrap:wrap}#pay .row .btn{flex:1}
-#asktrain{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;width:min(460px,94%);z-index:40;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 40px #0008;display:grid;gap:8px}
+#asktrain{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;width:min(460px,94%);z-index:40;background:var(--card);border:1px solid var(--line);border-radius:var(--rbc);padding:16px;box-shadow:0 12px 40px #0008;display:grid;gap:8px}
 #asktrain p{margin:0;font-size:14px;color:var(--muted)}#asktrain .lk{color:var(--link);text-decoration:underline;font-size:14px}
 #terms,#settings{position:fixed;inset:0;z-index:50;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px}
-#terms .box,#settings .box{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(680px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #000a}
+#terms .box,#settings .box{background:var(--card);border:1px solid var(--line);border-radius:var(--rbc);width:min(680px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #000a}
 #terms .bar,#settings .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-size:16px}
 #terms .bar button,#settings .bar button{font-size:18px;padding:4px 10px;border-radius:var(--rb4)}#terms .bar button:hover,#settings .bar button:hover{background:var(--hover)}
 #tbody{overflow:auto;padding:6px 20px 20px;font-size:14px;line-height:1.6;color:var(--text)}
@@ -215,8 +215,8 @@ input:focus,textarea:focus{border-color:var(--accent)}
 a.btn{display:block;text-align:center;text-decoration:none}
 .btn.danger{color:var(--err)}
 #seg-persona{flex-wrap:wrap}#seg-persona button{flex:1 1 30%}
-.mem{display:flex;gap:6px;align-items:flex-start;margin-top:8px}.mem textarea{flex:1;min-width:0;resize:vertical;padding:8px 10px;border-radius:10px;background:var(--bg);color:inherit;border:1px solid var(--line);font:inherit;font-size:14px;line-height:1.35}.mem .memx{padding:8px 10px;border-radius:var(--rb3);color:var(--muted)}.mem .memx:hover{background:var(--hover)}
-.note{background:var(--hover);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0 0}
+.mem{display:flex;gap:6px;align-items:flex-start;margin-top:8px}.mem textarea{flex:1;min-width:0;resize:vertical;padding:8px 10px;border-radius:var(--rb2);background:var(--bg);color:inherit;border:1px solid var(--line);font:inherit;font-size:14px;line-height:1.35}.mem .memx{padding:8px 10px;border-radius:var(--rb3);color:var(--muted)}.mem .memx:hover{background:var(--hover)}
+.note{background:var(--hover);border:1px solid var(--accent);border-radius:var(--rb);padding:10px 12px;font-size:14px;margin:10px 0 0}
 .slinks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--muted)}.slinks a,.slinks button{color:inherit;text-decoration:underline;font:inherit;padding:0}
 #mmenu .lock{opacity:.65}#mmenu .lock b::after{content:" 🔒";color:inherit}
 #pbar{height:3px;margin:0 14px}#pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .25s}
@@ -226,9 +226,9 @@ button[data-terms],button[data-priv]{background:none;border:0;padding:0;font:inh
 
 /* Fichiers joints et fichiers créés par Alber */
 #tray{max-width:760px;margin:0 auto 8px;display:flex;gap:8px;flex-wrap:wrap}#tray:empty{display:none}
-.chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 4px;max-width:230px;font-size:13px;line-height:1.25}
-.chip img{width:36px;height:36px;object-fit:cover;border-radius:8px;flex-shrink:0}
-.chip .ic{width:36px;height:36px;display:grid;place-items:center;background:var(--hover);border-radius:8px;font-size:18px;flex-shrink:0}
+.chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--rb);padding:4px 6px 4px 4px;max-width:230px;font-size:13px;line-height:1.25}
+.chip img{width:36px;height:36px;object-fit:cover;border-radius:var(--rb4);flex-shrink:0}
+.chip .ic{width:36px;height:36px;display:grid;place-items:center;background:var(--hover);border-radius:var(--rb4);font-size:18px;flex-shrink:0}
 .chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;padding-right:4px}.chip .nm small{display:block;color:var(--muted);font-size:11px}
 .chip button{color:var(--muted);padding:2px 6px;font-size:14px}.chip.busy{opacity:.6}
 .terr{flex-basis:100%;color:var(--err);font-size:13px}
@@ -238,10 +238,10 @@ button[data-terms],button[data-priv]{background:none;border:0;padding:0;font:inh
 #attach{width:38px;height:38px;border-radius:var(--rbi);font-size:28px;font-weight:300;line-height:1;padding:0 0 3px;color:var(--muted);flex-shrink:0}#attach:hover{background:var(--hover)}
 #comp{padding-left:8px}#m{padding-left:4px}#comp.drag{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
 .m .atts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.m.u .atts .chip{background:color-mix(in srgb,var(--card) 65%,transparent)}
-.fcard{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:10px 0;overflow:hidden;white-space:normal}
+.fcard{border:1px solid var(--line);background:var(--card);border-radius:var(--rb);margin:10px 0;overflow:hidden;white-space:normal}
 .fcard .fh{display:flex;align-items:center;gap:10px;padding:10px 12px;flex-wrap:wrap}
 .fcard .fi{font-size:22px}.fcard .fn{flex:1;min-width:120px;overflow:hidden}.fcard .fn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fcard .fn small{color:var(--muted);font-size:12px}
-.icard{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:10px 0;overflow:hidden;white-space:normal;max-width:560px}
+.icard{border:1px solid var(--line);background:var(--card);border-radius:var(--rb);margin:10px 0;overflow:hidden;white-space:normal;max-width:560px}
 .icard .ih{display:flex;align-items:center;gap:10px;padding:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 .icard img{display:block;width:100%;height:auto}.icard .ib{display:flex;gap:8px;padding:8px 12px;flex-wrap:wrap}
 a.fb{display:inline-block;text-decoration:none;color:inherit}a.fb.p{color:var(--accent-t)}
@@ -336,16 +336,16 @@ a.fb{display:inline-block;text-decoration:none;color:inherit}a.fb.p{color:var(--
     <div class="seg" id="seg-size" data-key="size" style="margin-top:8px"><button data-v="s">Texte petit</button><button data-v="m">Normal</button><button data-v="l">Grand</button></div>
     <h4>Couleur d’Alber</h4>
     <div class="sws" id="sws"></div>
-    <h4>Coins des boutons</h4>
+    <h4>Coins de l’interface</h4>
     <div class="kv"><span>Arrondi</span><b id="s-rb-val"></b></div>
     <input id="s-rb" type="range" min="0" max="28" step="1" aria-label="Arrondi" style="padding:0;border:0;background:none;accent-color:var(--accent)">
     <div class="acts"><button id="s-rb-reset" type="button" class="btn alt">Valeur par défaut</button></div>
-    <span class="hint">Du carré (0) au très arrondi (28). S’applique aux boutons de toute l’interface, sur cet appareil.</span>
+    <span class="hint">Du carré (0) au très arrondi (28). S’applique aux boutons, barres de texte, bulles, cartes et fenêtres de toute l’interface, sur cet appareil.</span>
   </section>
   <section class="tp" data-tab="alber" role="tabpanel">
     <h4>Personnalité d’Alber</h4>
     <div class="seg" id="seg-persona" data-key="persona"><button data-v="none">Neutre</button><button data-v="friendly">Amical</button><button data-v="pro">Pro</button><button data-v="funny">Drôle</button><button data-v="teacher">Pédagogue</button><button data-v="short">Concis</button></div>
-    <textarea id="s-persona" rows="3" maxlength="500" placeholder="Ex. : Tutoie-moi, appelle-moi Max, donne des exemples de hockey…" aria-label="Consignes personnelles" style="margin-top:8px;width:100%;resize:vertical;padding:10px;border-radius:12px;background:var(--bg);color:inherit;border:1px solid var(--line);font:inherit;font-size:14px;line-height:1.4"></textarea>
+    <textarea id="s-persona" rows="3" maxlength="500" placeholder="Ex. : Tutoie-moi, appelle-moi Max, donne des exemples de hockey…" aria-label="Consignes personnelles" style="margin-top:8px;width:100%;resize:vertical;padding:10px;border-radius:var(--rb);background:var(--bg);color:inherit;border:1px solid var(--line);font:inherit;font-size:14px;line-height:1.4"></textarea>
     <span class="hint">Choisis un style et/ou écris tes propres consignes : elles sont ajoutées aux instructions d’Alber dans toutes tes conversations, sur cet appareil. Elles ne changent pas ses règles de sécurité.</span>
     <h4>Mémoire d’Alber</h4>
     <label class="kv" style="cursor:pointer;gap:12px"><span>Se souvenir de nos conversations</span><input id="s-mem" type="checkbox" style="width:22px;height:22px;padding:0;flex:none"></label>
@@ -363,7 +363,7 @@ a.fb{display:inline-block;text-decoration:none;color:inherit}a.fb.p{color:var(--
     <span class="hint" id="s-lang-hint"></span>
     <h4>Voix d’Alber</h4>
     <div class="seg" id="seg-vgender" data-key="vgender"><button data-v="auto">Auto</button><button data-v="f">Féminine</button><button data-v="m">Masculine</button></div>
-    <select id="s-vname" aria-label="Voix" style="margin-top:8px;width:100%;padding:10px;border-radius:12px;background:var(--bg);color:var(--text,inherit);border:1px solid var(--line);font-size:14px"></select>
+    <select id="s-vname" aria-label="Voix" style="margin-top:8px;width:100%;padding:10px;border-radius:var(--rb);background:var(--bg);color:var(--text,inherit);border:1px solid var(--line);font-size:14px"></select>
     <div class="seg" id="seg-vrate" data-key="vrate" style="margin-top:8px"><button data-v="0.9">Lente</button><button data-v="1.03">Normale</button><button data-v="1.2">Rapide</button></div>
     <div class="acts"><button id="s-vtest" type="button" class="btn alt">Écouter un exemple</button></div>
     <span class="hint" id="s-vhint"></span>
@@ -446,6 +446,7 @@ Object.assign(I18N, {"Mémoire d’Alber": {"en": "Alber’s memory", "es": "Mem
 Object.assign(I18N, {"Personnalité d’Alber": {"en": "Alber’s personality", "es": "Personalidad de Alber"}, "Neutre": {"en": "Neutral", "es": "Neutral"}, "Amical": {"en": "Friendly", "es": "Amistoso"}, "Pro": {"en": "Professional", "es": "Profesional"}, "Drôle": {"en": "Funny", "es": "Divertido"}, "Pédagogue": {"en": "Teacher", "es": "Pedagogo"}, "Concis": {"en": "Concise", "es": "Conciso"}, "Ex. : Tutoie-moi, appelle-moi Max, donne des exemples de hockey…": {"en": "E.g.: Be informal, call me Max, use hockey examples…", "es": "Ej.: Háblame de tú, llámame Max, usa ejemplos de hockey…"}, "Consignes personnelles": {"en": "Personal instructions", "es": "Instrucciones personales"}, "Choisis un style et/ou écris tes propres consignes : elles sont ajoutées aux instructions d’Alber dans toutes tes conversations, sur cet appareil. Elles ne changent pas ses règles de sécurité.": {"en": "Pick a style and/or write your own instructions: they are added to Alber’s instructions in all your conversations, on this device. They don’t change its safety rules.", "es": "Elige un estilo y/o escribe tus propias instrucciones: se añaden a las instrucciones de Alber en todas tus conversaciones, en este dispositivo. No cambian sus reglas de seguridad."}});
 Object.assign(I18N, {"Coins des boutons": {"en": "Button corners", "es": "Esquinas de los botones"}, "Arrondi": {"en": "Roundness", "es": "Redondeo"}, "Valeur par défaut": {"en": "Default value", "es": "Valor predeterminado"}, "Du carré (0) au très arrondi (28). S’applique aux boutons de toute l’interface, sur cet appareil.": {"en": "From square (0) to very round (28). Applies to buttons across the whole interface, on this device.", "es": "Del cuadrado (0) al muy redondeado (28). Se aplica a los botones de toda la interfaz, en este dispositivo."}});
 Object.assign(I18N, {"Abonnement": {"en": "Subscription", "es": "Suscripción"}, "Langue et voix": {"en": "Language & voice", "es": "Idioma y voz"}});
+Object.assign(I18N, {"Coins de l’interface": {"en": "Interface corners", "es": "Esquinas de la interfaz"}, "Du carré (0) au très arrondi (28). S’applique aux boutons, barres de texte, bulles, cartes et fenêtres de toute l’interface, sur cet appareil.": {"en": "From square (0) to very round (28). Applies to buttons, text bars, bubbles, cards and windows across the whole interface, on this device.", "es": "Del cuadrado (0) al muy redondeado (28). Se aplica a botones, barras de texto, burbujas, tarjetas y ventanas de toda la interfaz, en este dispositivo."}});
 const LANGS = ["fr", "en", "es"];
 function deviceLang() {
   for (const l of (navigator.languages?.length ? navigator.languages : [navigator.language || "fr"])) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS.includes(c)) return c; }
