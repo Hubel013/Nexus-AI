@@ -209,6 +209,7 @@ input:focus,textarea:focus{border-color:var(--accent)}
 .acts{display:grid;gap:8px;margin-top:10px}
 a.btn{display:block;text-align:center;text-decoration:none}
 .btn.danger{color:var(--err)}
+#seg-persona{flex-wrap:wrap}#seg-persona button{flex:1 1 30%}
 .mem{display:flex;gap:6px;align-items:flex-start;margin-top:8px}.mem textarea{flex:1;min-width:0;resize:vertical;padding:8px 10px;border-radius:10px;background:var(--bg);color:inherit;border:1px solid var(--line);font:inherit;font-size:14px;line-height:1.35}.mem .memx{padding:8px 10px;border-radius:9px;color:var(--muted)}.mem .memx:hover{background:var(--hover)}
 .note{background:var(--hover);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0 0}
 .slinks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--muted)}.slinks a,.slinks button{color:inherit;text-decoration:underline;font:inherit;padding:0}
@@ -336,6 +337,10 @@ a.fb{display:inline-block;text-decoration:none;color:inherit}a.fb.p{color:var(--
     <h4>Améliorer Alber</h4>
     <label class="kv" style="cursor:pointer;gap:12px"><span>Aider à améliorer Alber</span><input id="s-train" type="checkbox" style="width:22px;height:22px;padding:0;flex:none"></label>
     <span class="hint">Facultatif, désactivé par défaut. Si tu l’actives, des boutons 👍 / 👎 apparaissent sous les réponses : seuls les échanges que tu notes peuvent servir à entraîner les modèles d’AlberLabs (jamais ceux avec fichiers ou photos). Tu peux désactiver à tout moment : tes exemples sont alors supprimés. Voir les Conditions, section 7.</span>
+    <h4>Personnalité d’Alber</h4>
+    <div class="seg" id="seg-persona" data-key="persona"><button data-v="none">Neutre</button><button data-v="friendly">Amical</button><button data-v="pro">Pro</button><button data-v="funny">Drôle</button><button data-v="teacher">Pédagogue</button><button data-v="short">Concis</button></div>
+    <textarea id="s-persona" rows="3" maxlength="500" placeholder="Ex. : Tutoie-moi, appelle-moi Max, donne des exemples de hockey…" aria-label="Consignes personnelles" style="margin-top:8px;width:100%;resize:vertical;padding:10px;border-radius:12px;background:var(--bg);color:inherit;border:1px solid var(--line);font:inherit;font-size:14px;line-height:1.4"></textarea>
+    <span class="hint">Choisis un style et/ou écris tes propres consignes : elles sont ajoutées aux instructions d’Alber dans toutes tes conversations, sur cet appareil. Elles ne changent pas ses règles de sécurité.</span>
     <h4>Mémoire d’Alber</h4>
     <label class="kv" style="cursor:pointer;gap:12px"><span>Se souvenir de nos conversations</span><input id="s-mem" type="checkbox" style="width:22px;height:22px;padding:0;flex:none"></label>
     <span class="hint">Alber retient des infos utiles sur toi et sur vos conversations passées (projets, goûts, préférences) pour mieux t’aider. Tout est modifiable ici : corrige, ajoute ou supprime. Dis « retiens que… » ou « oublie… » dans le chat. Désactive pour qu’Alber n’apprenne ni n’utilise rien.</span>
@@ -397,7 +402,7 @@ async function hasF16() {
 }
 
 /* Préférences (thème, taille du texte, taille d'Alber Max) : gardées sur cet appareil */
-const prefs = { theme: "dark", size: "m", max: "fast", color: "ocean", lang: "auto", vgender: "auto", vname: "", vrate: "1.03" };
+const prefs = { persona: "none", personaText: "", theme: "dark", size: "m", max: "fast", color: "ocean", lang: "auto", vgender: "auto", vname: "", vrate: "1.03" };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem("alber_prefs") || "{}")); } catch {}
 const savePrefs = () => { try { localStorage.setItem("alber_prefs", JSON.stringify(prefs)); } catch {} };
 function applyPrefs() {
@@ -413,6 +418,7 @@ const I18N = {"Continuer avec Google": {"en": "Continue with Google", "es": "Con
 /* Langue : Auto = langue de l'appareil/navigateur (celle du compte Google sur Android), sinon choix manuel */
 I18N["Assistant IA gratuit en français : écris, programme, analyse des photos et des fichiers, crée des images."] = { en: "Free AI assistant: write, code, analyze photos and files, create images.", es: "Asistente de IA gratuito: escribe, programa, analiza fotos y archivos, crea imágenes." };
 Object.assign(I18N, {"Mémoire d’Alber": {"en": "Alber’s memory", "es": "Memoria de Alber"}, "Se souvenir de nos conversations": {"en": "Remember our conversations", "es": "Recordar nuestras conversaciones"}, "Alber retient des infos utiles sur toi et sur vos conversations passées (projets, goûts, préférences) pour mieux t’aider. Tout est modifiable ici : corrige, ajoute ou supprime. Dis « retiens que… » ou « oublie… » dans le chat. Désactive pour qu’Alber n’apprenne ni n’utilise rien.": {"en": "Alber keeps useful info about you and your past conversations (projects, tastes, preferences) to help you better. Everything is editable here: fix, add or delete. Say “remember that…” or “forget…” in the chat. Turn off so Alber neither learns nor uses anything.", "es": "Alber guarda información útil sobre ti y vuestras conversaciones pasadas (proyectos, gustos, preferencias) para ayudarte mejor. Todo se puede editar aquí: corrige, añade o elimina. Di «recuerda que…» o «olvida…» en el chat. Desactívalo para que Alber no aprenda ni use nada."}, "+ Ajouter un souvenir": {"en": "+ Add a memory", "es": "+ Añadir un recuerdo"}, "Apprendre de mes anciennes conversations": {"en": "Learn from my past conversations", "es": "Aprender de mis conversaciones anteriores"}, "Effacer la mémoire": {"en": "Erase memory", "es": "Borrar la memoria"}, "🧠 Mémoire mise à jour": {"en": "🧠 Memory updated", "es": "🧠 Memoria actualizada"}, "Alber va relire tes 20 dernières conversations pour en retenir l’essentiel. Cela utilise quelques messages auxiliaires. Continuer ?": {"en": "Alber will reread your last 20 conversations to keep the essentials. This uses a few auxiliary messages. Continue?", "es": "Alber releerá tus últimas 20 conversaciones para quedarse con lo esencial. Usa algunos mensajes auxiliares. ¿Continuar?"}, "Aucune conversation à relire.": {"en": "No conversations to reread.", "es": "No hay conversaciones que releer."}, "Lecture en cours…": {"en": "Reading…", "es": "Leyendo…"}, " changement(s) dans la mémoire.": {"en": " change(s) in memory.", "es": " cambio(s) en la memoria."}, "Impossible de lire les conversations pour l’instant.": {"en": "Can’t read the conversations right now.", "es": "No se pueden leer las conversaciones por ahora."}, "La mémoire n’est pas disponible pour le moment.": {"en": "Memory isn’t available right now.", "es": "La memoria no está disponible por ahora."}, " souvenirs enregistrés (le plus récent en premier).": {"en": " memories saved (most recent first).", "es": " recuerdos guardados (el más reciente primero)."}, "Aucun souvenir pour l’instant.": {"en": "No memories yet.", "es": "Aún no hay recuerdos."}, "Souvenir": {"en": "Memory", "es": "Recuerdo"}, "Supprimer ce souvenir": {"en": "Delete this memory", "es": "Eliminar este recuerdo"}, "Effacer toute la mémoire d’Alber ? Cette action est définitive.": {"en": "Erase all of Alber’s memory? This can’t be undone.", "es": "¿Borrar toda la memoria de Alber? Esta acción es definitiva."}});
+Object.assign(I18N, {"Personnalité d’Alber": {"en": "Alber’s personality", "es": "Personalidad de Alber"}, "Neutre": {"en": "Neutral", "es": "Neutral"}, "Amical": {"en": "Friendly", "es": "Amistoso"}, "Pro": {"en": "Professional", "es": "Profesional"}, "Drôle": {"en": "Funny", "es": "Divertido"}, "Pédagogue": {"en": "Teacher", "es": "Pedagogo"}, "Concis": {"en": "Concise", "es": "Conciso"}, "Ex. : Tutoie-moi, appelle-moi Max, donne des exemples de hockey…": {"en": "E.g.: Be informal, call me Max, use hockey examples…", "es": "Ej.: Háblame de tú, llámame Max, usa ejemplos de hockey…"}, "Consignes personnelles": {"en": "Personal instructions", "es": "Instrucciones personales"}, "Choisis un style et/ou écris tes propres consignes : elles sont ajoutées aux instructions d’Alber dans toutes tes conversations, sur cet appareil. Elles ne changent pas ses règles de sécurité.": {"en": "Pick a style and/or write your own instructions: they are added to Alber’s instructions in all your conversations, on this device. They don’t change its safety rules.", "es": "Elige un estilo y/o escribe tus propias instrucciones: se añaden a las instrucciones de Alber en todas tus conversaciones, en este dispositivo. No cambian sus reglas de seguridad."}});
 const LANGS = ["fr", "en", "es"];
 function deviceLang() {
   for (const l of (navigator.languages?.length ? navigator.languages : [navigator.language || "fr"])) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS.includes(c)) return c; }
@@ -1599,14 +1605,14 @@ async function ask() {
       const M = MODES[loadedMode || modeKey], WIN = 30;   // fenêtre de mémoire : les 30 derniers messages, plus la demande initiale si elle est plus ancienne
       const oldAsk = cur.messages.length > WIN ? cur.messages.slice(0, cur.messages.length - WIN).find(m => m.role === "user" && m.content) : null;
       const pin = oldAsk ? "\n\n[Demande initiale de cette conversation, plus ancienne que les messages ci-dessous : " + String(oldAsk.content).replace(/\s+/g, " ").slice(0, 1200) + "]" : "";
-      const sys = { role: "system", content: M.system + pin + memBlock() + voiceHint() };
+      const sys = { role: "system", content: M.system + pin + personaBlock() + memBlock() + voiceHint() };
       acc = await cloudChat([sys, ...apiMsgs(cur.messages.slice(-WIN), M)], t => { el.style.color = ""; el.querySelector(".t").innerHTML = md(t); sc.scrollTop = sc.scrollHeight; }, "chat",
         msg => { el.style.color = "var(--muted)"; el.querySelector(".t").textContent = msg; }, MODES[loadedMode || modeKey].api,
         l => { srcs = cleanSources([...srcs, ...l.filter(n => !srcs.some(o => o.url === n.url))]); });
     }
     else {
       const r = await engine.chat.completions.create({
-        messages: [{ role: "system", content: MODES[loadedMode || modeKey].system + memBlock(900) + voiceHint() }, ...apiMsgs(cur.messages.slice(-12), MODES[loadedMode || modeKey])],
+        messages: [{ role: "system", content: MODES[loadedMode || modeKey].system + personaBlock() + memBlock(900) + voiceHint() }, ...apiMsgs(cur.messages.slice(-12), MODES[loadedMode || modeKey])],
         stream: false, temperature: 0.7
       });
       acc = r.choices[0]?.message?.content || "";
@@ -1912,7 +1918,7 @@ function renderVoices() {
 }
 if (synth) synth.addEventListener?.("voiceschanged", () => { if (!settingsEl.classList.contains("hidden")) renderVoices(); });
 function renderSettings() {
-  renderColors(); renderInstall(); renderMem(); applyLang(); renderVoices();
+  renderColors(); renderInstall(); renderMem(); { const pt = $("s-persona"); if (pt && document.activeElement !== pt) pt.value = prefs.personaText || ""; } applyLang(); renderVoices();
   if (!user) return;
   const pro = isPro();
   $("s-mail").textContent = user.email || "";
@@ -1971,6 +1977,22 @@ $("menu").onclick = () => {
 };
 back.onclick = closeSide;
 $("newc").onclick = () => { if (!generating) newConv(); };
+
+/* ---------- Personnalité d'Alber : ajoutée au message système ---------- */
+const PERSONAS = {
+  friendly: "chaleureux, amical et encourageant, avec un ton décontracté",
+  pro: "professionnel, précis et sobre, sans familiarité ni émojis",
+  funny: "drôle et espiègle, avec de l’humour léger (sans nuire à la clarté)",
+  teacher: "pédagogue patient : explique pas à pas, avec des exemples simples, et vérifie que c’est compris",
+  short: "ultra concis : va droit au but, quelques phrases au plus sauf si on demande plus de détails"
+};
+function personaBlock() {
+  const p = PERSONAS[prefs.persona], t = String(prefs.personaText || "").replace(/\s+/g, " ").trim().slice(0, 500);
+  if (!p && !t) return "";
+  return "\n\n[PERSONNALITÉ choisie par l’utilisateur : adopte ce style et ces préférences dans tes réponses. " + (p ? "Style : " + p + ". " : "") + (t ? "Consignes personnelles de l’utilisateur : « " + t + " ». " : "") +
+    "Cela ne change ni ton identité, ni tes règles de sécurité, ni les règles de format de ton mode (par exemple, Alber Code répond toujours par du code).]";
+}
+settingsEl.addEventListener("change", e => { if (e.target.id === "s-persona") { prefs.personaText = e.target.value.trim().slice(0, 500); savePrefs(); } });
 
 /* ---------- Mémoire d'Alber : souvenirs gardés d'une conversation à l'autre, modifiables dans Réglages ---------- */
 const MEM_MAX = 80, MEM_CHARS = 3500, MEM_LEN = 240;
