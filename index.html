@@ -1971,7 +1971,9 @@ function showTab(t) {   // onglets des Réglages
 settingsEl.addEventListener("click", e => { const b = e.target.closest("#stabs button"); if (b) showTab(b.dataset.tab); });
 function openSettings(note) {
   const n = $("snote"); n.textContent = note || ""; n.classList.toggle("hidden", !note);
-  renderSettings(); if (note) setTab = "plan";   // les messages d'accès (Alber Pro requis) ouvrent l'onglet Abonnement settingsEl.classList.remove("hidden"); showTab(setTab); closeSide();
+  renderSettings();
+  if (note) setTab = "plan";   // les messages d'accès (Alber Pro requis) ouvrent l'onglet Abonnement
+  settingsEl.classList.remove("hidden"); showTab(setTab); closeSide();
 }
 const closeSettings = () => settingsEl.classList.add("hidden");
 settingsEl.addEventListener("change", e => { if (e.target.id === "s-vname") { prefs.vname = e.target.value; savePrefs(); } });
